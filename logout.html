@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login WiFi Voucher - GoZann</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="left">
+            <h1>Anda Telah Logout</h1>
+            <p>Silahkan Gunakan Internet Ini Dengan Bijak!</p>
+            <button onclick="beliVoucher()">Login Now</button>
+        </div>
+        <div class="right">
+            <div class="title">
+                <h2>Anda Berhasil Logout</h2>
+                <p>ExampleUser</p>
+            </div>
+            <table class="status-table">
+                <tr>
+                    <td align="left">User</td>
+                    <td>$(username)</td>
+                </tr>
+                <tr>
+                    <td align="left">IP Address</td>
+                    <td>$(ip)</td>
+                </tr>
+                <tr>
+                    <td align="left">MAC</td>
+                    <td>$(mac)</td>
+                </tr>
+                <tr>
+                    <td align="left">UL | DL</td>
+                    <td>$(bytes-in-nice) | $(bytes-out-nice)</td>
+                </tr>
+                <tr>
+                    <td align="left">Aktif</td>
+                    <td>$(uptime)</td>
+                </tr>
+                $(if remain-bytes-total)
+                <tr>
+                    <td align="left">Sisa Kuota</td>
+                    <td>
+                        <script
+                            language="JavaScript">document.write(readablizeBytes($(remain - bytes - total)));</script>
+                    </td>
+                </tr>
+                $(endif)
+                $(if session-time-left)
+                <tr>
+                    <td align="left">Sisa Waktu</td>
+                    <td>$(session-time-left)</td>
+                </tr>
+                $(endif)
+            </table>
+
+            <div class="cta-logout">
+                <a href="">Login Kembali</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

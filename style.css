@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: #E5E5E5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    width: 850px;
+    max-width: 95%;
+    background: linear-gradient(#060606, #6C6C6C);
+    color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Bagian kiri */
+.left {
+    flex: 1;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px;
+    text-align: left;
+    position: relative;
+}
+
+.left .dekorasi {
+    position: absolute;
+    bottom: 120px;
+    /* geser sesuai kebutuhan */
+    left: 0;
+    width: 100%;
+    /* atau ukuran tertentu */
+    opacity: 0.8;
+    /* opsional: biar tidak terlalu tajam */
+}
+
+.left h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.left p {
+    margin-bottom: 30px;
+}
+
+.left button {
+    padding: 12px 28px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all ease 0.3s;
+}
+
+.left button:hover {
+    background: #fff;
+    color: #000;
+    border: 2px solid #003c9c;
+}
+
+.left .line {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    transform: rotate(45deg);
+}
+
+.left .line img {
+    width: 120px;
+}
+
+/* Bagian kanan */
+.right {
+    flex: 1;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.right .walk-text {
+    border-top: 1px dashed #fff;
+    border-bottom: 1px dashed #fff;
+    margin-bottom: 25px;
+    padding: 6px;
+}
+
+.right small {
+    color: #fff;
+    display: inline-block;
+}
+
+.right .text-ket {
+    font-size: 13px;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.form-group label {
+    display: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 15px;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #3574EF, #152E5E);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(to right, #6B6B6B, #585858);
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+.btn-primary:hover {
+    opacity: 0.5;
+}
+
+.btn-secondary:hover {
+    opacity: 0.5;
+}
+
+.status-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    color: #333;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    min-width: 300px;
+    /* biar scroll jalan */
+}
+
+.status-table td {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.status-table tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+.right .title {
+    margin-bottom: 20px;
+}
+
+.right .title h2 {
+    font-weight: 400;
+}
+
+.right .title p {
+    font-weight: bold;
+}
+
+.cta-logout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #0052d4;
+    border-radius: 5px;
+    padding: 10px;
+    transition: all ease 0.3s;
+}
+
+.cta-logout a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.cta-logout:hover {
+    background-color: #fff;
+    border: 1px solid #003c9c;
+}
+
+.cta-logout:hover a {
+    color: #000;
+}
+
+.container-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    background-color: #fff;
+}
+
+.container-message .success-message {
+    margin-bottom: 10px;
+}
+
+
+@media(max-width: 768px) {
+    .container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .left,
+    .right {
+        flex: none;
+        width: 100%;
+    }
+
+    .left {
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .right {
+        padding: 20px;
+    }
+
+    .right .walk-text small {
+        font-size: 15px;
+    }
+
+    .right h2,
+    .text-ket,
+    .left .line,
+    .left button {
+        display: none;
+    }
+
+    .form-group label {
+        display: block;
+    }
+}
+
+/* Tombol toggle */
+.toggle-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #3574ef;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+.toggle-btn:hover {
+    opacity: 0.8;
+}
+
+/* Default Dark Mode */
+.container {
+    background: linear-gradient(#060606, #6C6C6C);
+    color: #fff;
+}
+
+/* Light Mode */
+.container.light-mode {
+    background: linear-gradient(#ffffff, #e5e5e5);
+    color: #000;
+}
+
+.container.light-mode .right .walk-text {
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+}
+
+.container.light-mode .walk-text small {
+    color: #000;
+}
+
+.container.light-mode .btn-primary {
+    background: linear-gradient(to right, #152E5E, #3574EF);
+    color: white;
+}
+
+.container.light-mode .btn-secondary {
+    background: linear-gradient(to right, #ccc, #999);
+    color: #000;
+    border: 1px solid #000;
+}
+
+.container.light-mode .left .line img {
+    filter: invert(1);
+}
+
+.container.light-mode .left h1,
+.container.light-mode .left p {
+    color: #000;
+}
+
+.container.light-mode .left button {
+    border: 2px solid #000;
+    color: #000;
+}
+
+/* Switch container */
+.switch {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: inline-block;
+  width: 70px;
+  height: 36px;
+}
+
+/* Hide default checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider background */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #001d3d;
+  border-radius: 34px;
+  transition: 0.4s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 16px;
+  color: #FFD700; 
+  border: 1px solid #fff;
+}
+
+/* Bulatan slider */
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 28px;
+  width: 28px;
+  left: 4px;
+  bottom: 4px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.4s;
+}
+
+.slider .sun {
+  color: #FFD700; /* kuning matahari */
+  font-size: 16px;
+}
+
+.slider .moon {
+  color: #f1f1f1; /* abu terang bulan */
+  font-size: 16px;
+}
+
+.switch input:checked + .slider {
+  background: linear-gradient(to right, #fff8dc, #FFD700);
+  border: 1px solid #000;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(34px);
+}

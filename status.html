@@ -1,0 +1,183 @@
+<!-- <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login WiFi Voucher - GoZann</title>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="left">
+            <h1>Log in Berhasil</h1>
+            <p>Silahkan Gunakan Internet Ini Dengan Bijak!</p>
+            <button onclick="beliVoucher()">Browsing Now</button>
+        </div>
+
+        <div class="right">
+            <div class="title">
+                <h2>Selamat Datang</h2>
+                <p>ExampleUser</p>
+            </div>
+            <table class="status-table">
+                <tr>
+                    <td>IP</td>
+                    <td>192.168.0.101</td>
+                </tr>
+                <tr>
+                    <td>MAC</td>
+                    <td>AA:BB:CC:DD:EE:FF</td>
+                </tr>
+                <tr>
+                    <td>Traffic</td>
+                    <td>1.50GB | 500MB</td>
+                </tr>
+                <tr>
+                    <td>Aktif</td>
+                    <td>1d 2h 30m</td>
+                </tr>
+                <tr>
+                    <td>Sisa Kuota</td>
+                    <td>3.5 GB</td>
+                </tr>
+                <tr>
+                    <td>Sisa Waktu</td>
+                    <td>23:59:59</td>
+                </tr>
+                <tr>
+                    <td>Refresh</td>
+                    <td>6s</td>
+                </tr>
+                <tr>
+                    <td>Expired</td>
+                    <td>4 hours</td>
+                </tr>
+            </table>
+
+            <div class="cta-logout">
+                <a href="">Log Out</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">Login WiFi Voucher - GoZann</title>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)">
+    $(endif)
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Bagian Kiri -->
+        <div class="left">
+            <h1>Login Berhasil</h1>
+            <p>Silahkan gunakan internet ini dengan bijak!</p>
+            <button onclick="window.open('https://google.com','_blank')">Browsing Now</button>
+        </div>
+
+        <!-- Bagian Kanan -->
+        <div class="right">
+            <div class="title">
+                <h2>Selamat Datang</h2>
+                $(if login-by == 'trial')
+                    <p>$(mac)</p>
+                $(elif login-by != 'mac')
+                    <p id="user">$(username)</p>
+                $(elif login-by = 'mac')
+                    <p id="user">$(mac)</p>
+                $(endif)
+            </div>
+
+            <form action="$(link-logout)" name="logout" onSubmit="return openLogout()">
+                <table class="status-table">
+                    <tr>
+                        <td>IP</td>
+                        <td>$(ip)</td>
+                    </tr>
+                    <tr>
+                        <td>MAC</td>
+                        <td>$(mac)</td>
+                    </tr>
+                    <tr>
+                        <td>Traffic</td>
+                        <td>$(bytes-in-nice) | $(bytes-out-nice)</td>
+                    </tr>
+                    <tr>
+                        <td>Aktif</td>
+                        <td>$(uptime)</td>
+                    </tr>
+                    $(if remain-bytes-total)
+                    <tr>
+                        <td>Sisa Kuota</td>
+                        <td>$(remain-bytes-total-nice)</td>
+                    </tr>
+                    $(endif)
+                    $(if session-time-left)
+                    <tr>
+                        <td>Sisa Waktu</td>
+                        <td>$(session-time-left)</td>
+                    </tr>
+                    $(endif)
+                    $(if blocked == 'yes')
+                    <tr>
+                        <td>Status</td>
+                        <td><div style="color:red"><a href="$(link-advert)" target="hotspot_advert">advertisement</a> required</div></td>
+                    </tr>
+                    $(elif refresh-timeout)
+                    <tr>
+                        <td>Refresh</td>
+                        <td>$(refresh-timeout)</td>
+                    </tr>
+                    <tr>
+                        <td>Expired</td>
+                        <td><iframe id="exp" frameborder="0" scrolling="no" src="about:blank" style="height:20px;width:100px;"></iframe></td>
+                    </tr>
+                    $(endif)
+                </table>
+
+                $(if login-by-mac != 'yes')
+                <div class="cta-logout">
+                    <button type="submit">Log Out</button>
+                </div>
+                $(endif)
+            </form>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        document.getElementById('title').innerHTML = window.location.hostname + " > status";
+
+        // get validity expired
+        var usr = document.getElementById('user') ? document.getElementById('user').innerHTML : "";
+        var url = "https://desadigital.mikhmon.online/status/status.php?name=";
+        var SessionName = "GoZann";
+        if(document.getElementById('exp')){
+            document.getElementById('exp').src = url + usr + "&session=" + SessionName;
+        }
+
+        // function logout popup
+        function openLogout() {
+            if (window.name != 'hotspot_status') return true;
+            open('$(link-logout)', 'hotspot_logout',
+                'toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250');
+            window.close();
+            return false;
+        }
+    </script>
+</body>
+</html>

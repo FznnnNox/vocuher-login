@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login WiFi Voucher - GoZann</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <label class="switch">
+  <input type="checkbox" id="toggleMode" />
+  <span class="slider">
+    <!-- <span class="sun">☀️</span>
+    <span class="moon">🌙</span> -->
+    <i class="fa-solid fa-sun sun"></i>
+    <i class="fa-solid fa-moon moon"></i>
+  </span>
+</label>
+
+  <div class="container">
+    <div class="left">
+      <h1>Aura Network</h1>
+      <p>Masukkan Kode Voucher Anda!</p>
+      <button onclick="beliVoucher()">Beli Sekarang</button>
+
+      <div class="line">
+        <img src="images/line.png" alt="">
+      </div>
+    </div>
+
+    <div class="right">
+      <h2>Login Dulu Yaa!</h2>
+      <div class="walk-text">
+        <marquee height="20" scrolldelay="150"><small>Gunakan Layanan Akses Internet Wifi
+            Secukupnya & Jangan Lupa Untuk Beristirahat</small></marquee>
+      </div>
+
+      <p class="text-ket">Silahkan Masukkan <b>Kode Voucher</b></p>
+
+      <!-- hidden form untuk CHAP login -->
+      $(if chap-id)
+      <form name="sendin" action="$(link-login-only)" method="post">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+      </form>
+      <script type="text/javascript" src="/md5.js"></script>
+      <script type="text/javascript">
+        function doLogin() {
+          document.sendin.username.value = document.login.username.value;
+          // password dikosongkan karena hanya pakai voucher
+          document.sendin.password.value = hexMD5('$(chap-id)' + '' + '$(chap-challenge)');
+          document.sendin.submit();
+          return false;
+        }
+      </script>
+      $(endif)
+
+      <!-- form utama login -->
+      <form autocomplete="off" name="login" action="$(link-login-only)" method="post" $(if chap-id)
+        onSubmit="return doLogin()" $(endif)>
+
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+
+        <div class="form-group">
+          <label>Kode Voucher</label>
+          <input type="text" class="form-control" name="username" value="$(username)"
+            placeholder="Masukkan Kode Voucher" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Login</button>
+
+        <!-- tombol gratis 5 menit -->
+        <a href="$(link-login-only)?dst=$(link-orig-esc)&username=T-$(mac-esc)">
+          <button type="button" class="btn btn-secondary">Gratis 5 Menit</button>
+        </a>
+      </form>
+
+      <!-- kalau error -->
+      $(if error)<div class="alert bg-danger text-center mr-t-10">$(error)</div>$(endif)
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
